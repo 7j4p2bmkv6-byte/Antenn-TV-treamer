@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Antenn TV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" class="brand-icon" aria-hidden="true">
+          <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <path d="M11 4l5 6 5-6" fill="none" stroke="url(#bg1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="3" y="10" width="26" height="18" rx="4" fill="none" stroke="url(#bg1)" stroke-width="2.4"/>
+        </svg>
+        <span>Antenn <b>TV</b></span>
+      </div>
+      <div class="search">
+        <input id="search" type="search" placeholder="Search channels in this view…  (Ctrl+F)" autocomplete="off">
+      </div>
+      <select id="category" title="Category"><option value="">All categories</option></select>
+      <label class="toggle" title="Hide channels that are only available inside their own country">
+        <input type="checkbox" id="hideGeo"><span>Hide geo-blocked</span>
+      </label>
+      <button id="refresh" class="icon-btn" title="Refresh channel list">⟳</button>
+      <button id="theater" class="icon-btn" title="Theater mode (T)">⛶</button>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar" id="sidebar">
+        <nav id="specialNav"></nav>
+        <div class="side-head">
+          <span>My playlists</span>
+          <button id="addPlaylist" class="mini-btn" title="Add an M3U playlist">+ Add</button>
+        </div>
+        <nav id="playlistNav"></nav>
+        <div class="side-head"><span>Countries</span></div>
+        <input id="countryFilter" class="country-filter" type="search" placeholder="Filter countries…">
+        <nav id="countryNav" class="country-nav"></nav>
+      </aside>
+
+      <section class="channels" id="channelPane">
+        <div class="list-head">
+          <h2 id="viewTitle">Loading…</h2>
+          <span id="viewCount" class="muted"></span>
+        </div>
+        <div id="channelList" class="channel-list" tabindex="0"></div>
+      </section>
+
+      <section class="player-pane">
+        <div class="player-wrap" id="playerWrap">
+          <video id="video" controls playsinline></video>
+          <div id="placeholder" class="placeholder">
+            <div class="ph-icon">📺</div>
+            <div>Pick a channel to start watching</div>
+            <div class="muted small">↑ / ↓ to zap · F fullscreen · M mute · T theater mode</div>
+          </div>
+          <div id="status" class="status hidden"></div>
+        </div>
+        <div class="now" id="nowPanel">
+          <div class="now-main">
+            <div id="nowLogo" class="now-logo"></div>
+            <div>
+              <div id="nowName" class="now-name">—</div>
+              <div id="nowMeta" class="muted small"></div>
+            </div>
+          </div>
+          <div class="now-controls">
+            <select id="streamSelect" title="Stream source"></select>
+            <select id="qualitySelect" title="Quality"></select>
+            <button id="favNow" class="icon-btn" title="Add to favourites">☆</button>
+            <button id="websiteBtn" class="icon-btn" title="Open channel website">🌐</button>
+            <button id="copyBtn" class="icon-btn" title="Copy stream URL">⧉</button>
+            <button id="pipBtn" class="icon-btn" title="Picture-in-picture">▣</button>
+            <button id="fsBtn" class="icon-btn" title="Fullscreen (F)">⤢</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span id="footerInfo">Loading channel database…</span>
+      <span class="muted">Channel data: iptv-org (publicly available streams). Availability can vary by region.</span>
+    </footer>
+  </div>
+
+  <dialog id="plDialog">
+    <form id="plForm" method="dialog">
+      <h3>Add M3U playlist</h3>
+      <p class="muted small">Paste the link to a public M3U/M3U8 playlist. Use the "raw" link for files on GitHub.</p>
+      <label>Name<input id="plName" required placeholder="e.g. Free-TV"></label>
+      <label>URL<input id="plUrl" required placeholder="https://…/playlist.m3u8"></label>
+      <div class="quick">
+        <span class="muted small">Quick add:</span>
+        <button type="button" class="mini-btn" data-name="Free-TV (curated)" data-url="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8">Free-TV (curated, HD)</button>
+      </div>
+      <div id="plError" class="error small"></div>
+      <div class="dialog-actions">
+        <button type="button" id="plCancel" class="btn ghost">Cancel</button>
+        <button type="submit" id="plSave" class="btn">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../node_modules/hls.js/dist/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

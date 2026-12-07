@@ -1,0 +1,34 @@
+{
+  "name": "antenn-tv",
+  "productName": "Antenn TV",
+  "version": "1.0.0",
+  "description": "Browse and watch free, publicly available TV channels by country",
+  "author": "Erik Landgren",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "hls.js": "^1.5.20"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "se.landgren.antenntv",
+    "productName": "Antenn TV",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Antenn TV"
+    }
+  }
+}
